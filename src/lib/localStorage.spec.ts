@@ -33,6 +33,13 @@ describe("localStorage tests", () => {
     expect(localStorage.length).toBe(0);
   });
 
+  test("getLocalStorageItem not expired yet", () => {
+    const expirationDate = new Date(Date.now() + 60_000);
+    localStorage.setItem("test", JSON.stringify({ data: true, expirationDate: expirationDate.toISOString() }));
+    expect(getLocalStorageItem("test")).toBe(true);
+    expect(localStorage.length).toBe(1);
+  });
+
   test("setLocalStorageItem without expiration", () => {
     const testData = { field1: "hello", field2: "world" };
     setLocalStorageItem("test", testData);

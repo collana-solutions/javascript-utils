@@ -34,6 +34,15 @@ updates:
     # Keeps Dependabot from needlessly narrowing peer and dependency ranges, which
     # matters for a library where a wide range is the point.
     versioning-strategy: increase-if-necessary
+    ignore:
+      # typescript-eslint and the TypeScript build tooling do not support TS 7 yet:
+      # https://github.com/typescript-eslint/typescript-eslint/issues/10940
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # uuid 12 and later are ESM only. This package also ships CommonJS and supports Node 18,
+      # which cannot require() an ES module.
+      - dependency-name: "uuid"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-ecosystem:
         patterns:
